@@ -1,3 +1,5 @@
 fastapi [standard]
 google-genai
 pydantic-settings 
+sqlalchemy
+psycopg[binary]

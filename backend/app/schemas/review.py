@@ -1,4 +1,5 @@
 from pydantic import BaseModel, Field
+from datetime import datetime
 
 class ReviewRequest(BaseModel):
     code: str = Field(min_length=1, max_length=20000)
@@ -10,3 +11,9 @@ class ReviewResponse(BaseModel):
     complexity: str
     bugs: list[str]
     suggestions: list[str]    
+    
+class ReviewOut(ReviewResponse):
+    id: int
+    code: str
+    language: str
+    created_at: datetime
