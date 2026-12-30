@@ -3,3 +3,9 @@
 /frontend/.env.*
 !/frontend/.env.example
 /frontend/dist/
+env/
+.env
+__pycache__/
+*.pyc
+node_modules/
+dist/
