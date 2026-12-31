@@ -5,6 +5,8 @@ from app.db.database import get_db
 from app.models.review import Review
 from app.schemas.review import ReviewRequest, ReviewResponse, ReviewOut
 from app.services.gemini_service import review_code
+from app.schemas.review import GithubReviewRequest
+from app.services.github_service import fetch_code
 
 router = APIRouter(prefix="/reviews", tags=["Reviews"])
 
@@ -24,3 +26,12 @@ def create_review(request: ReviewRequest, db: Session = Depends(get_db)):
 def list_reviews(db: Session = Depends(get_db)):
     query = select(Review).order_by(Review.id.desc()).limit(20)
     return db.scalars(query).all()
+
+
+def review_github(request: GithubReviewRequest, db: Session = Depends(get_db)):
+    try:
+        code = fetch_code(request.url)
+        review_request = ReviewRequest(code=code, language=request.language)
+    except ValueError:
+        raise HTTPException(status_code=400, detail="Invalid GitHub URL or unable to fetch code")  
+    return create_review(review_request, db)  

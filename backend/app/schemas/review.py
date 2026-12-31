@@ -17,3 +17,7 @@ class ReviewOut(ReviewResponse):
     code: str
     language: str
     created_at: datetime
+    
+class GithubReviewRequest(BaseModel):
+    url: str 
+    language: str = "python"    
